@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>食物推荐</title>
+</head>
+<body>
+  <center>
+
+
+    <h1>Food Recommendation-ML</h1>
+    
+    <form id="foodForm" method="POST">
+        <table border="1" width="400">
+        <tr>
+        <td bgcolor="pink" align="center" style="font-size:12px;" colspan="2">ML Prediction.</td>
+        </tr>
+          <tr>
+            <td style="font-size:12px;">Enter the age:</td>
+            <td width="300" height="80"><input name="age" style="width: 90%;" /></td>
+        </tr>
+        <tr>
+            <td style="font-size:12px;">Enter the gender:1 for male and 0 for female</td>
+            <td width="300" height="80"><input name="gender" style="width: 90%;" /></td>
+        </tr>
+            <td>Submit:</td><td><input type="submit" value="Send" /></td>
+          </tr>
+        </table>
+      </form>
+
+    <table border="1" width="400">
+        <tr>
+        <td style="font-size:12px;">Result:</td>
+        <td width="300"><div id="outscore"></div></td>
+        </tr>
+    </table> 
+  </center>    
+    <script>
+
+    const form = document.getElementById("foodForm");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      // "/openai"
+      const res = await fetch("/api/food", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      document.getElementById("outscore").innerHTML = data.recommendation;
+    });
+    </script>
+</body>
+</html>
